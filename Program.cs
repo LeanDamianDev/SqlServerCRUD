@@ -1,20 +1,23 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Globalization;
 using System.Linq.Expressions;
-using CRUD.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.VisualBasic;
+using Microsoft.Extensions.Configuration;
+
 namespace CRUD
 {
     internal class Program
     {
 
-
         static void Main(string[] args)
         {
-            string conn = @"Server=DESKTOP-TRVPCOI\SQLEXPRESS;Database=Inventario;Integrated Security=True;TrustServerCertificate=True;";
-            List<Models.Producto> productos = new List<Models.Producto>();
+
+            IConfiguration configuration = new ConfigurationBuilder()
+                .AddUserSecrets<Program>()
+                .Build();
+            string conn = configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("No se encontró la cadena de conexión 'DefaultConnection' en los secretos del usuario.");
             Console.WriteLine("=========== Bienvenido al cliente de inventario, que desea hacer ? ==================");
             Console.WriteLine("Presione 1. para insertar un producto");
             Console.WriteLine("Presione 2. para eliminar un producto");
@@ -198,6 +201,7 @@ namespace CRUD
 
                             int id;
                             while (true)
+                            
                             {
                                 Console.Write("Ingrese el Id del producto a editar: ");
                                 if (int.TryParse(Console.ReadLine(), out id))
